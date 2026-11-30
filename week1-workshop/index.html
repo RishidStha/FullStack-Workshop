@@ -7,10 +7,11 @@
 	<link rel="stylesheet" type="text/css" href="style.css">
 </head>
 <body>
-	<div>
+	<div id="page">
 	<header>
 		<nav>
-			<h1 id="main-title">Codex Encyclopedia</h1>
+			<h1 id="main-title">Codex Encyclopedia <img src="assets/images/codex.jpeg">
+			</h1>
 			<ul id="nav-links">
 				<li><a href="#dashboard">Dashboard</a></li>
 				<li><a href="#enrolled">Enrolled Courses</a></li>
@@ -19,44 +20,106 @@
 				<li><a href="#bookmarks">Bookmarks</a></li>
 			</ul>
 		</nav>
+		<div id="help-box">
+			<h3>Need Assistance?</h3>
+		</div>
 	</header>
 
 	<main>
 		<section id="dashboard">
+			<div>
 			<h2>Welcome back, Student</h2>
-				<p>Pick up where you left off, or explore something new.</p>
-				<!-- Part 4 (next): welcome banner goes here -->
+				<p>New courses on machine learning and Python materials are available.</p>
+				<a class="button" href="#browse">Browse courses</a>
+			</div>
+			<img src="assets/images/codex.jpeg">
 			</section>
 
 			<section id="enrolled">
 				<h2>Enrolled Courses</h2>
-				<!-- Part 4 (next): course cards go here -->
+				<div class="cards">
+					<article class="card dark">
+						<h3>Machine Learning</h3>
+						<p>Learn how machine learning models are designed via reading or by watching videos.</p>
+						<p>10 files + 2 videos available</p>
+					</article>
+					<article class="card mid">
+						<h3>Python</h3>
+						<p>Practice machine learning through Python coding.</p>
+						<p>12 files + 3 sample videos with explanations.</p>
+					</article>
+					<article class="card light">
+						<h3>HTML and CSS</h3>
+						<p>Build and style web pages as a newbie without issues.</p>
+						<p>16 files + 5 videos</p>
+					</article>
+				</div>
 			</section>
 
 			<section id="browse">
 				<h2>Browse Courses</h2>
-				<!-- Later: resource table / list -->
+				<ul>
+					<li>
+						<h2>JavaScript</h2>
+						<p>Learn basic JS codes.</p>
+						<a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript" target="_blank">Site for studying</a>
+					</li>
+					<li>
+						<h2>DataBase</h2>
+						<p>Store and learn database</p>
+						<a href="https://www.w3schools.com/sql/" target="_blank">Learn database through reading</a>
+					</li>
+				</ul>
 			</section>
 
 			<section id="media">
-				<h2>Lectures &amp; Audio</h2>
-				<!-- Later: figure, video, audio -->
+				<h2>Lectures and Audio</h2>
+				<div class="media_row">
+					<figure>
+						<img src="assets/images/python.jpeg">
+						<figcaption>Basic python code</figcaption>
+					</figure>
+					<figure>
+						<img src="assets/images/workflow.png">
+						<figcaption>Machine learning workflow</figcaption>
+					</figure>
+				</div>
+
+				<h3>Lecture Video</h3>
+				<video src="assets/HTML.mp4" controls></video>
+
+				<h3>Audio Lesson</h3>
+				<audio src="assets/CSS.mp3" controls></audio>
 			</section>
 
 			<section id="bookmarks">
 				<h2>Bookmarks</h2>
-				<!-- Later: saved resources list -->
+				<ul>
+					<li><a href="#enrolled">Machine Learning - Week 2 notes</a></li>
+					<li><a href="#media">Python lecture video</a></li>
+					<li><a href="https://docs.python.org/3/" target="_blank">Python documentation</a></li>
+				</ul>
 			</section>
 		</section>
 	</main>
-	<aside aria-label="Student information">
-			<h2>Profile</h2>
-			<!-- Later: profile, calendar, reminders -->
+
+	<aside>
+		<h2>Profile</h2>
+		<img src="assets/images/profile.jpeg" alt="Profile photo of the student">
+		<h3>Student Name</h3>
+		<p>Student</p>
+
+		<h3>Reminders</h3>
+		<ul id="reminders">
+			<li>Python quiz this Friday</li>
+			<li>Workshop2 due next Monday</li>
+			<li>HTML and CSS project - Next week</li>
+			<li>Viva for Javascript Functions this coming Tuesday</li>
+		</ul>
 	</aside>
 
 	<footer>
-		<p>&copy; 2026 Codex Encyclopedia</p>
-			<!-- Later: footer links -->
+		<p> 2026 Codex Encyclopedia</p>
 	</footer>
 	</div>
 </body>
