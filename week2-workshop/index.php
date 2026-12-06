@@ -1,3 +1,58 @@
+<?php
+require_once 'functions.php';
+
+$featuredCourses = [
+	[
+		"title" => "Machine Learning",
+		"description" => "Learn how machine learning models are created and how they operate.",
+		"image" => "assets/images/workflow.png",
+		"alt" => "Machine learning workflow diagram",
+		"link" => "https://scikit-learn.org/stable/",
+		"category" => [
+			"Level" => "Beginner",
+			"Length" => "3 weeks"
+		]
+	],
+	[
+		"title" => "Python",
+		"description" => "Learn Python code and functions.",
+		"image" => "assets/images/python.jpeg",
+		"alt" => "Basic Python code",
+		"link" => "https://docs.python.org/3/tutorial/",
+		"category" => [
+			"Level" => "Beginner",
+			"Length" => "5 weeks"
+		]
+	],
+	[
+		"title" => "Introduction to Databases",
+		"description" => "Design tables, write SQL queries and connect a database to a website.",
+		"image" => "assets/images/database.jpeg",
+		"alt" => "Database tables",
+		"link" => "https://www.w3schools.com/sql/",
+		"category" => [
+			"Level" => "Beginner",
+			"Length" => "5 weeks"
+		]
+	],
+	[
+		"title" => "Programming with JavaScript",
+		"description" => "Make pages interactive with variables, functions, events and the DOM.",
+		"image" => "assets/images/javascript.png",
+		"alt" => "JavaScript code example",
+		"link" => "https://developer.mozilla.org/en-US/docs/Learn/JavaScript",
+		"category" => [
+			"Level" => "Intermediate",
+			"Length" => "10 weeks"
+		]
+	]
+];
+
+$beginnerCourses = getCoursesByLevel($featuredCourses, "Beginner");
+$courseSummaries = getCourseSummaries($featuredCourses);
+$totalWeeks = getTotalWeeks($featuredCourses);
+?>
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -10,12 +65,14 @@
 	<div id="page">
 	<header>
 		<nav>
-			<h1 id="main-title">Codex Encyclopedia <img src="assets/images/codex.jpeg">
+			<h1 id="main-title">Codex Encyclopedia <img src="assets/images/codex.jpeg" alt="Codex Encyclopedia Logo">
 			</h1>
 			<ul id="nav-links">
 				<li><a href="#dashboard">Dashboard</a></li>
 				<li><a href="#enrolled">Enrolled Courses</a></li>
 				<li><a href="#browse">Browse Courses</a></li>
+				<li><a href="#beginner">Beginner Courses</a></li>
+				<li><a href="#glance">Course at a glance</a></li>
 				<li><a href="#media">Lectures &amp; Audio</a></li>
 				<li><a href="#bookmarks">Bookmarks</a></li>
 			</ul>
@@ -32,7 +89,7 @@
 				<p>New courses on machine learning and Python materials are available.</p>
 				<a class="button" href="#browse">Browse courses</a>
 			</div>
-			<img src="assets/images/codex.jpeg">
+			<img src="assets/images/codex.jpeg" alt="Codex Encyclopedia Logo">
 			</section>
 
 			<section id="enrolled">
@@ -57,76 +114,61 @@
 
 			</section>
 
-			<?php
-				$resources = [
-						[
-						"name" => "Machine Learning",
-						"description" => "Learn how machine learning models are created and how they operate.",
-						"level" => "Beginner",
-						"length" => "3 weeks",
-						"image" => "assets/images/workflow.png",
-						"alt" => "Machine learning workflow diagram",
-						"link" => "https://scikit-learn.org/stable/"
-						],
-						[
-						"name" => "Python",
-						"description" => "Learn Python code and functions.",
-						"level" => "Beginner",
-						"length" => "5 weeks",
-						"image" => "assets/images/python.jpeg",
-						"alt" => "Basic Python code",
-						"link" => "https://docs.python.org/3/tutorial/"
-					],
-					[
-						"name" => "Introduction to Databases",
-						"description" => "Design tables, write SQL queries and connect a database to a website.",
-						"level" => "Beginner",
-						"length" => "5 weeks",
-						"image" => "assets/images/database.jpeg",
-						"alt" => "Database tables",
-						"link" => "https://www.w3schools.com/sql/"
-					],
-					[
-						"name" => "Programming with JavaScript",
-						"description" => "Make pages interactive with variables, functions, events and the DOM.",
-						"level" => "Intermediate",
-						"length" => "10 weeks",
-						"image" => "assets/images/javascript.jpeg",
-						"alt" => "JavaScript code example",
-						"link" => "https://developer.mozilla.org/en-US/docs/Learn/JavaScript"
-					]
-				];
-
-				$begineerCourses = array_filter($courses, fn($course) =>$course["level"]==="Beginner")
-				?>
-
 			<section id="browse">
 				<h2>Browse Courses</h2>
 				<div class="cards">
-					<?php foreach ($resources as $resource): ?>
+					<?php foreach ($featuredCourses as $course): ?>
 						<article class="resource">
-							<img src="<?= $resource['image'] ?>" alt="<?= $resource['alt'] ?>">
-							<h3><?= $resource['name'] ?></h3>
-							<p><?= $resource['description'] ?></p>
+							<img src="<?= $course['image'] ?>" alt="<?= $course['alt'] ?>">
+							<h3><?= $course['title'] ?></h3>
+							<p><?= $course['description'] ?></p>
 							<ul>
-								<li>Level: <?= $resource['level'] ?></li>
-								<li>Length: <?= $resource['length'] ?></li>
+								<li>Level: <?= $course['category']['Level'] ?></li>
+								<li>Length: <?= $course['category']['Length'] ?></li>
 							</ul>
-							<a href="<?= $resource['link'] ?>" target="_blank">Extra resource</a>
+							<a href="<?= $course['link'] ?>" target="_blank">Extra resource</a>
 						</article>
 					<?php endforeach; ?>
 				</div>
+			</section>
+
+			<section id="beginner">
+				<h2>Beginner Courses</h2>
+				<div class="cards">
+					<?php foreach ($beginnerCourses as $course): ?>
+						<article class="resource">
+							<img src="<?= $course['image'] ?>" alt="<?= $course['alt'] ?>">
+							<h3><?= $course['title'] ?></h3>
+							<p><?= $course['description'] ?></p>
+							<ul>
+								<li>Level: <?= $course['category']['Level'] ?></li>
+								<li>Length: <?= $course['category']['Length'] ?></li>
+							</ul>
+							<a href="<?= $course['link'] ?>" target="_blank">Extra resource</a>
+						</article>
+					<?php endforeach; ?>
+				</div>
+			</section>
+
+			<section id="glance">
+				<h2>Course at a glance</h2>
+				<ul>
+					<?php foreach ($courseSummaries as $summary): ?>
+						<li><?= $summary ?></li>
+					<?php endforeach; ?>
+				</ul>
+				<p><strong>Total study time: <?= formatDuration($totalWeeks) ?></strong></p>
 			</section>
 
 			<section id="media">
 				<h2>Lectures and Audio</h2>
 				<div class="media_row">
 					<figure>
-						<img src="assets/images/python.jpeg">
+						<img src="assets/images/python.jpeg" alt="basic Python Code">
 						<figcaption>Basic python code</figcaption>
 					</figure>
 					<figure>
-						<img src="assets/images/workflow.png">
+						<img src="assets/images/workflow.png" alt="Machine Learning workflow">
 						<figcaption>Machine learning workflow</figcaption>
 					</figure>
 				</div>
@@ -146,7 +188,6 @@
 					<li><a href="https://docs.python.org/3/" target="_blank">Python documentation</a></li>
 				</ul>
 			</section>
-		</section>
 	</main>
 
 	<aside>
@@ -165,7 +206,7 @@
 	</aside>
 
 	<footer>
-		<p> 2026 Codex Encyclopedia</p>
+		<p>&copy; 2026 Codex Encyclopedia</p>
 	</footer>
 	</div>
 </body>
